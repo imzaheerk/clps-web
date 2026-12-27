@@ -1,6 +1,5 @@
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import BrandMark from "./BrandMark";
-import ThemeToggle from "./ThemeToggle";
 import { PRIMARY_NAV, ACCOUNT_NAV, isNavActive } from "@/config/appNavigation";
 import type { AppNavItem } from "@/config/appNavigation";
 import type { User } from "@/types";
@@ -77,17 +76,14 @@ export default function AppMobileNav({
       >
         <div className="header-app-mobile-head">
           <BrandMark size="sm" to="/" onClick={onClose} />
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={onClose}
-              className="header-app-icon-btn"
-              aria-label="Close menu"
-            >
-              <i className="pi pi-times" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="header-app-icon-btn"
+            aria-label="Close menu"
+          >
+            <i className="pi pi-times" />
+          </button>
         </div>
 
         {user ? (
@@ -122,7 +118,7 @@ export default function AppMobileNav({
         <nav className="header-app-mobile-body" aria-label="Mobile navigation">
           {PRIMARY_NAV.map(renderLink)}
           <div className="header-app-mobile-divider" />
-          {ACCOUNT_NAV.map(renderLink)}
+          {ACCOUNT_NAV.filter((item) => item.path !== "/notifications").map(renderLink)}
         </nav>
 
         <div className="header-app-mobile-foot">
