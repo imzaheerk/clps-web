@@ -18,8 +18,10 @@ export default function EmptyState({
   className = "",
 }: EmptyStateProps) {
   return (
-    <div className={`app-panel app-empty-state text-center py-12 sm:py-14 ${className}`.trim()}>
-      <i className={`${icon} app-empty-state-icon`} />
+    <div className={`app-panel app-empty-state text-center py-12 sm:py-16 ${className}`.trim()}>
+      <div className="app-empty-state-badge" aria-hidden="true">
+        <i className={`${icon} app-empty-state-icon`} />
+      </div>
       <h3 className="app-empty-state-title">{title}</h3>
       <p className="app-empty-state-desc">{description}</p>
       {action ? (
