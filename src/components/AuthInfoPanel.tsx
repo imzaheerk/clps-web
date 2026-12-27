@@ -12,17 +12,9 @@ const loginSteps = [
 ];
 
 const signupHighlights = [
-  { value: "2 km", label: "Default discovery radius" },
-  { value: "Masked", label: "Number privacy by default" },
-  { value: "Free", label: "No card required to start" },
-];
-
-const signupServices = [
-  "People search by name or mobile",
-  "Local business discovery",
-  "Community announcements",
-  "Nearby events and RSVPs",
-  "Built-in chat safety controls",
+  { value: "2 km", label: "Default radius" },
+  { value: "Masked", label: "Privacy default" },
+  { value: "Free", label: "To start" },
 ];
 
 export default function AuthInfoPanel({
@@ -33,9 +25,7 @@ export default function AuthInfoPanel({
 
   return (
     <aside
-      className={`auth-resend-aside hidden lg:flex lg:w-[42%] xl:w-[40%] flex-col ${
-        isLogin ? "justify-center" : "justify-start"
-      } px-8 xl:px-12 py-10 ${className}`.trim()}
+      className={`auth-resend-aside hidden lg:flex lg:w-[42%] xl:w-[40%] flex-col justify-center px-8 xl:px-12 py-6 h-full overflow-hidden ${className}`.trim()}
     >
       <div className="auth-resend-aside-inner">
         <div className="auth-resend-kicker">
@@ -55,7 +45,7 @@ export default function AuthInfoPanel({
         <p className="auth-resend-aside-lead">
           {isLogin
             ? "Sign in to pick up where you left off — messages, connections, and community updates."
-            : "Set up once with your location and privacy preferences, then start meeting people around you."}
+            : "Quick 3-step setup with your location and privacy preferences."}
         </p>
 
         {isLogin ? (
@@ -89,28 +79,16 @@ export default function AuthInfoPanel({
               <ul className="auth-resend-aside-checklist">
                 <li>
                   <i className="pi pi-check" />
-                  Discover profiles near your area
+                  Discover people & businesses near your area
                 </li>
                 <li>
                   <i className="pi pi-check" />
-                  Message with privacy controls built in
+                  Message with built-in privacy controls
                 </li>
                 <li>
                   <i className="pi pi-check" />
-                  Follow local announcements and updates
+                  Follow local announcements and events
                 </li>
-              </ul>
-            </div>
-
-            <div className="auth-resend-aside-panel">
-              <p className="auth-resend-aside-panel-label">Our services</p>
-              <ul className="auth-resend-aside-checklist">
-                {signupServices.map((service) => (
-                  <li key={service}>
-                    <i className="pi pi-check" />
-                    {service}
-                  </li>
-                ))}
               </ul>
             </div>
           </>
